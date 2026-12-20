@@ -1,0 +1,124 @@
+{
+  "n": 200,
+  "correct": 192,
+  "accuracy": 0.96,
+  "macro_f1": 0.9602683188660079,
+  "matrix": [
+    [
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      23,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      24,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      23,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      23,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      24,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      25,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      25
+    ]
+  ],
+  "threshold": 0.5179190635681152,
+  "best": 4,
+  "train": 1620,
+  "validation": 200,
+  "extra": [
+    "webcam/practice/1797403635581771700.jpg",
+    "webcam/practice/1797403637101305200.jpg",
+    "webcam/practice/1797403838521887300.jpg",
+    "webcam/practice/1797403974667832600.jpg",
+    "webcam/practice/1797403976171897500.jpg",
+    "webcam/practice/1797403977691653300.jpg",
+    "webcam/practice/1797403979195924700.jpg",
+    "webcam/practice/1797403980700066600.jpg",
+    "webcam/practice/1797403982204420800.jpg",
+    "webcam/practice/1797403994796599900.jpg",
+    "webcam/practice/1797403996316953200.jpg",
+    "webcam/practice/1797404000205101900.jpg",
+    "webcam/practice/1797404008301560600.jpg",
+    "webcam/practice/1797404009792941100.jpg",
+    "webcam/practice/1797404011293614200.jpg",
+    "webcam/practice/1797404012797760600.jpg",
+    "webcam/practice/1797404046670198000.jpg",
+    "webcam/practice/1797404048174191200.jpg",
+    "webcam/practice/1797404051183887100.jpg",
+    "webcam/practice/1797404052703352400.jpg"
+  ],
+  "labels": [
+    "mouse",
+    "pen",
+    "smartphone",
+    "bottle",
+    "keyboard",
+    "book",
+    "cup",
+    "sunglasses"
+  ]
+}

@@ -1,0 +1,10 @@
+.venv*/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+/studio8/
+/webcam/
+.DS_Store
+Thumbs.db

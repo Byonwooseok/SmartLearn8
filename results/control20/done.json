@@ -1,0 +1,124 @@
+{
+  "n": 200,
+  "correct": 191,
+  "accuracy": 0.955,
+  "macro_f1": 0.9551762820512821,
+  "matrix": [
+    [
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      22,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      24,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      23,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      23,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      24,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      25,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      25
+    ]
+  ],
+  "threshold": 0.5257344245910645,
+  "best": 3,
+  "train": 1620,
+  "validation": 200,
+  "extra": [
+    "webcam/practice/1797404048174191200.jpg",
+    "webcam/practice/1797404052703352400.jpg",
+    "webcam/practice/1797403657534953100.jpg",
+    "webcam/practice/a4fb6723f2553c61e0538e077a1f7bee37c33d507b0bd2081e741b6ab2408dc9.png",
+    "webcam/practice/48218f1e7e5912724665d1b918ab9ae56640d3dda881d9b2f124d96847b3dfdb.png",
+    "webcam/practice/92800e576a1087919eeef9c79a6b57f2b46c890b4a41015138a977508a4f5772.png",
+    "webcam/practice/1797403620652434700.jpg",
+    "webcam/practice/1797057956419783300.jpg",
+    "webcam/practice/1797404009792941100.jpg",
+    "webcam/practice/1797403982204420800.jpg",
+    "webcam/practice/1797403889067843700.jpg",
+    "webcam/practice/1797225041107078500.jpg",
+    "webcam/practice/1797403905884916000.jpg",
+    "webcam/practice/0eb39dd3e97ae0c37d7a75e53ff23973bae11a8adeb3a614e1ceb97d481a65d5.png",
+    "webcam/practice/1797225042109581400.jpg",
+    "webcam/practice/17091d981671b73bdda22559920c767e4d1cfb86338788f63af9284422c85116.png",
+    "webcam/practice/2b43abb7aa2b4d1f08dcb5dbe22e462cbc3c2c7cf671cec9a7c96e02641eadf3.png",
+    "webcam/practice/1797403890558278000.jpg",
+    "webcam/practice/1797404042175131600.jpg",
+    "webcam/practice/1797403979195924700.jpg"
+  ],
+  "labels": [
+    "mouse",
+    "pen",
+    "smartphone",
+    "bottle",
+    "keyboard",
+    "book",
+    "cup",
+    "sunglasses"
+  ]
+}

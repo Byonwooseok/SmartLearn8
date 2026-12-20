@@ -1,0 +1,24 @@
+SMARTLEARN 8    •    Võ Khôi Nguyên    •    B2305594
+
+CHẠY TRÊN WINDOWS
+1. Giải nén cả thư mục SmartLearn8 vào một thư mục riêng. Không chép đè lên bản M3.
+2. Dùng Python 3.12 x64 và kết nối Internet khi chạy CAI_DAT.cmd lần đầu. Nếu đã có môi trường .venv_M3 nằm cạnh thư mục này, CHAY_DEMO.cmd có thể dùng trực tiếp.
+3. Chạy CHAY_DEMO.cmd. Đợi trạng thái Sẵn sàng, giữ cửa sổ lệnh mở. Nếu trình duyệt không tự bật, dán URL 127.0.0.1 in trong cửa sổ lệnh vào Edge hoặc Chrome. Tắt bằng Ctrl+C sau khi học xong.
+4. Không cần tải lại ảnh hoặc học lại. Mặc định M8_cam. Ảnh mẫu có trong data/test, ảnh ngoài lớp trong data/unknown_test. Khi demo, thử thêm vật chưa dùng. Đặt một vật giữa khung, chọn Chụp và giữ hoặc Mở ảnh. Ảnh tệp được đưa về 224 × 224, nên cắt vuông quanh vật trước. Các thanh điểm thể hiện 8 nhãn. Quyết định cuối còn phụ thuộc ngưỡng.
+5. Muốn so sánh trên chính ảnh đang giữ, vào Huấn luyện, chọn M8 (chỉ học ảnh mạng), M8_fix (thêm 20 lỗi) hoặc M8_cam (thêm đủ 130 ảnh học webcam). Bấm Áp dụng, trở lại Nhận diện. Chọn Lưu kết quả để tải PNG. Bản M3 và M3plus vẫn nằm trong dự án cũ.
+
+ĐO TRÊN WEBCAM MỚI
+Chốt một phiên bản trước. Chọn Kiểm thử riêng, tên nhãn thật, điều kiện và mã vật (ví dụ KP01). Với đồ ngoài 8 lớp, chọn Vật lạ, ghi mã gợi nhớ loại vật. Ghi kiểm thử lưu ảnh trong studio8/tests và ghi một dòng vào studio8/webcam_test.csv. Mở Đánh giá để xem ma trận và số đúng theo điều kiện của phiên bản đã chọn. Mỗi lần mở ứng dụng có mã phiên riêng.
+Đề xuất 5 vật khác nhau/lớp × 5 điều kiện × 8 lớp = 200 lượt, thêm 50 lượt vật lạ. Nếu không đủ vật, ghi rõ số vật thực tế. Dùng nhiều nền, chụp ở các buổi khác nhau. Không dùng vật/mẫu đã tập để tuyên bố kết quả độc lập. Không tính 10 khung hình của một lượt chụp là 10 vật khác nhau. Không bỏ các lần đo sai. Gửi lại webcam_test.csv kèm ảnh minh chứng nếu cần phân tích.
+HỌC TỪ LỖI
+Chụp riêng mẫu luyện mới, chọn Học bổ sung và nhãn đúng. Bấm Lưu mẫu. Không dựa vào nhãn máy tự đoán. Xem lại ở Dữ liệu rồi chọn Huấn luyện phiên bản mới. Bản mới dùng 1.730 ảnh nền và tất cả mẫu luyện Studio còn được giữ lại. Ngưỡng được tính lại trên ảnh xác thực và nhóm hiệu chỉnh. Kết quả lưu ở results/M8_... Chọn bản mới và bấm Áp dụng. Mở lại mặc định vẫn là M8_cam. Chỉ sửa trong 8 lớp. Để tạo lớp thứ chín cần cập nhật danh sách, thu thêm dữ liệu và thiết kế lại phép thử.
+Không đưa ảnh Kiểm thử riêng vào học. Có chặn bản trùng pixel sau khi đưa về 224, nhưng ảnh chỉnh sửa hoặc chụp gần giống có thể vượt bộ lọc. Khi đã dùng kết quả thử để điều chỉnh, cần phiên thử mới. Ảnh và nhật ký giữ trên máy của bạn.
+
+KIỂM TRA & TÁI LẬP
+Dùng môi trường trong CAI_DAT.cmd. Chạy KIEM_TRA.cmd để kiểm tra mã ảnh và tính lại số đúng từ dự đoán đã lưu. Dùng bản sao riêng để chạy TAI_LAP.cmd (ghi lại kết quả trong bản sao) nếu cần trích xuất toàn bộ đặc trưng và huấn luyện lại. Huấn luyện gốc dùng Python 3.12, TensorFlow CPU 2.22.0 trên Linux. Sai số dấu phẩy động và thư viện nền tảng có thể làm thay đổi một số dự đoán, epoch hoặc ngưỡng. Đã kiểm tra giao diện Chromium, suy luận bằng tệp, ghi mẫu kiểm thử và huấn luyện trong môi trường thử. Chưa thử webcam vật lý và tệp .cmd trên máy Windows của bạn.
+manifest.csv ghi phân chia mới (split). partition là nguồn Open Images gốc. local.csv ghi 130 mẫu luyện. webcam.csv giữ hai tập thử cũ. Không dựa vào trường partition để chia lại. Vùng cắt và kích thước dữ liệu khác M3. Dữ liệu có thể chứa nhãn nhiễu và ảnh nhiều vật.
+results/*/history.csv và done.json ghi xác thực. metrics.json, predictions.csv ghi kiểm thử. Kết quả M8 và random có nhiều seed, lọc seed=42 khi đọc bản mặc định của từng thí nghiệm. control20 dùng 20 ảnh luyện webcam chọn ngẫu nhiên. M8_fix xác định lỗi theo dự đoán cao nhất của M8 so với nhãn có sẵn, trước bước từ chối. results/size.csv đo ba cỡ mẫu và ba lần khởi tạo.
+Các phép tối, mờ, xoay là mô phỏng. 236/240 là phân loại bắt buộc. Sau khi lọc, còn 224 ảnh đúng và 13 ảnh đã biết bị từ chối, 3 ảnh nhận sai. Đã từ chối 78/100 ảnh ngoài lớp. Đây là chỉ báo ảnh bất thường, không thể nhận tên mọi vật.
+
+NGUỒN VÀ GIẤY PHÉP
+Ảnh Open Images lấy qua CVDF từ https://open-images-dataset.s3.amazonaws.com/{partition}/{id}.jpg, cắt quanh hộp bao thành ảnh vuông và thay đổi kích thước. Từng dòng manifest.csv ghi tên, hồ sơ tác giả, tiêu đề, nguồn và giấy phép CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). Giữ các thông tin này cùng ảnh khi sử dụng. Không hàm ý tác giả bảo trợ dự án. Thông tin cấp phép lấy từ siêu dữ liệu, cần xác minh quyền từng ảnh trước khi công bố lại. Chú thích Google Open Images theo CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Nguồn https://storage.googleapis.com/openimages/web/download.html. Dữ liệu webcam và mạng nền MobileNetV2 là từ dự án SmartLearn gốc. Không gửi các ảnh có thông tin cá nhân khi chia sẻ công khai.

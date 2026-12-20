@@ -5,7 +5,7 @@ import csv,json,hashlib
 from pathlib import Path
 import numpy as np
 from PIL import Image,ImageEnhance,ImageFilter
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 NAMES=dict(mouse='Chuột máy tính',pen='Bút',smartphone='Điện thoại',bottle='Chai',keyboard='Bàn phím',book='Sách',cup='Tách cà phê',sunglasses='Kính râm')
 LAB=list(NAMES)
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -31,7 +31,7 @@ def extract(net,rr,condition='normal'):
  for i in range(0,len(rr),32):
   a=[]
   for r in rr[i:i+32]:
-   with Image.open(ROOT/r['path']) as im:a.append(pixels(im,condition))
+   with Image.open((ROOT/'data' if r['path'].startswith('webcam/') else ROOT)/r['path']) as im:a.append(pixels(im,condition))
   z.append(run(np.stack(a)).numpy())
   if i%320==0: print(condition,i,len(rr),flush=True)
  return unit(np.concatenate(z))

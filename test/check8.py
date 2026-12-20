@@ -1,11 +1,11 @@
-from engine import *
+from ml.engine import *
 from collections import Counter
 import sys
 if not __debug__:raise RuntimeError('Khong bat tuy chon -O')
-rr=rows(ROOT/'manifest.csv')
+rr=rows(ROOT/'data/meta/manifest.csv')
 assert all(len(set(r[k] for r in rr))==2240 for k in ['id','author_profile','sha256'])
 assert all(hashlib.sha256((ROOT/r['path']).read_bytes()).hexdigest()==r['sha256'] for r in rr)
-assert len(set(read(ROOT/'blocked.json')))==2480
+assert len(set(read(ROOT/'data/meta/blocked.json')))==2480
 for k in LAB:
  assert Counter(r['split'] for r in rr if r['label']==k)=={'train':200,'val':25,'test':30}
 print('2240 anh Internet, 8 lop, 200 anh hoc moi lop. OK.')
@@ -24,3 +24,17 @@ for k in ['M8','M8_fix','M8_cam','control20']:
    cm[i,(LAB+['unknown']).index(a['decision'])]+=1
  assert cm.tolist()==meta['open']['matrix']
  print(k,'OK',[(s,meta[s]['correct']) for s in ['test','Test90','Test20']])
+
+summary=rows(ROOT/'results/internet8/summary.csv')
+assert len(summary)==6
+split=rows(ROOT/'results/internet8/split.csv')
+test_paths=[r['path'] for r in split if r['role'] in ('known','other')]
+assert len(test_paths)==len(set(test_paths))==250
+for r in summary:
+ d=ROOT/'results'/r['version']
+ pp=rows(d/'predictions.csv')
+ assert [x['path'] for x in pp]==test_paths
+ known=sum(x['label']==x['decision'] for x in pp[:200])
+ unknown=sum(x['decision']=='unknown' for x in pp[200:])
+ assert (known,unknown,known+unknown)==tuple(int(r[k]) for k in ('accepted','unknown','total'))
+ print(d.name,'OK',known+unknown,'/ 250')

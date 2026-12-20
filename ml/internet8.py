@@ -1,8 +1,8 @@
-from engine import *
+from ml.engine import *
 import tensorflow as tf
-out=ROOT/'internet8'
+out=ROOT/'results/internet8'
 out.mkdir(exist_ok=True)
-r=rows(ROOT/'manifest.csv')
+r=rows(ROOT/'data/meta/manifest.csv')
 assert len(r)==2240 and all(len(set(x[k] for x in r))==2240 for k in ('author_profile','sha256','id'))
 assert all(hashlib.sha256((ROOT/x['path']).read_bytes()).hexdigest()==x['sha256'] for x in r)
 rng=np.random.default_rng(42)
@@ -17,7 +17,7 @@ parts=dict(first=first,extra=extra,val=val,cal=cal,known=known,other=other)
 assert len(set(sum(parts.values(),[])))==2150
 dump(out/'split.csv',[dict(role=k,**r[i]) for k,g in parts.items() for i in g])
 print(tf.__version__,{k:len(g) for k,g in parts.items()},flush=True)
-net=tf.keras.models.load_model(ROOT/'mobilenet.keras',compile=False)
+net=tf.keras.models.load_model(ROOT/'models/mobilenet.keras',compile=False)
 Z=extract(net,r)
 y=np.array([LAB.index(x['label']) if x['label'] in LAB else 8 for x in r])
 summary=[]

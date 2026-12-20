@@ -7,11 +7,11 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from PIL import Image,ImageOps
 import numpy as np
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 
-from engine import *
-from adapt import train8,load
-DATA=ROOT/'studio8'
+from ml.engine import *
+from ml.adapt import train8,load
+DATA=ROOT/'studio8' if (ROOT/'studio8').exists() else ROOT/'data/studio8'
 SAMPLES=DATA/'samples'
 VERS=ROOT/'results'
 SESSION=time.strftime('%Y%m%d_%H%M%S')
@@ -31,17 +31,17 @@ def activate(ver):
 def boot():
  global net,embed,blocks
  import tensorflow as tf
- net=tf.keras.models.load_model(ROOT/'mobilenet.keras',compile=False)
+ net=tf.keras.models.load_model(ROOT/'models/mobilenet.keras',compile=False)
  @tf.function(input_signature=[tf.TensorSpec([1,224,224,3],tf.float32)],autograph=False)
  def vector(a):return net(a,training=False)
  embed=vector
  vector(np.zeros((1,224,224,3),np.float32))
- blocks=set(read(ROOT/'blocked.json'))
+ blocks=set(read(ROOT/'data/meta/blocked.json'))
  activate('M8_cam')
 def status():
  m=manifest()
  cnt={l:dict(train=200,local=0,new=0) for l in LAB}
- for r in rows(ROOT/'local.csv'):cnt[r['label']]['local']+=1
+ for r in rows(ROOT/'data/meta/local.csv'):cnt[r['label']]['local']+=1
  for v in m.values():cnt[v['label']]['new']+=1
  return dict(state,models=versions(),counts=cnt,samples=[dict(v,id=k) for k,v in reversed(list(m.items()))],problem='' if m else 'Hãy lưu ít nhất một mẫu đã xác nhận để học thêm.')
 def decode(data):
@@ -79,7 +79,7 @@ def save_sample(r):
   write(DATA/'samples.json',m)
  return row
 def train(m):
- arr=np.load(ROOT/'local.npy');lr=rows(ROOT/'local.csv')
+ arr=np.load(ROOT/'models/local.npy');lr=rows(ROOT/'data/meta/local.csv')
  for k,v in m.items():v['path']=Path(os.path.relpath(SAMPLES/(k+'.png'),ROOT)).as_posix()
  allrows=lr+list(m.values())
  arr=np.vstack([arr,extract(net,list(m.values()))])
@@ -119,7 +119,7 @@ class API(BaseHTTPRequestHandler):
         self.send_response(code);self.send_header('Content-Type',typ);self.send_header('Cache-Control','no-store');self.send_header('X-Frame-Options','DENY');self.send_header('Content-Length',str(len(b)));self.end_headers();self.wfile.write(b)
     def do_GET(self):
         if self.headers.get('Host')!=self.server.addr:return self.send_error(403)
-        if self.path=='/':return self.send((ROOT/'studio8.html').read_bytes().replace(b'__TOKEN__',TOKEN.encode()),'text/html; charset=utf-8')
+        if self.path=='/':return self.send((ROOT/'frontend/studio8.html').read_bytes().replace(b'__TOKEN__',TOKEN.encode()),'text/html; charset=utf-8')
         if self.path.startswith('/photo/'+TOKEN+'/'):
             key=self.path.split('/')[-1]
             if key in manifest():return self.send((SAMPLES/(key+'.png')).read_bytes(),'image/png')

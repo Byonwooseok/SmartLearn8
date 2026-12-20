@@ -1,14 +1,14 @@
-from engine import *
+from ml.engine import *
 import time,sys
 def groups(A,rr,sp):
  ix=[i for i,r in enumerate(rr) if r['split']==sp]
  return A[ix],np.array([LAB.index(rr[i]['label']) if rr[i]['label'] in LAB else 8 for i in ix])
 def run(random=False):
- rr=rows(ROOT/'manifest.csv')
- Z=np.load(ROOT/('random.npy' if random else 'features.npy'))
+ rr=rows(ROOT/'data/meta/manifest.csv')
+ Z=np.load(ROOT/'models'/('random.npy' if random else 'features.npy'))
  X,y=groups(Z,rr,'train');V,t=groups(Z,rr,'val');U,_=groups(Z,rr,'unknown_cal')
  T,a=groups(Z,rr,'test');O,_=groups(Z,rr,'unknown_test')
- web=rows(ROOT/'webcam.csv');c=rows(ROOT/'manifest.csv')
+ web=rows(ROOT/'data/meta/webcam.csv');c=rows(ROOT/'data/meta/manifest.csv')
  results=[];predictions=[];report={}
  def evaluate(name,A,Y,R,model,C,th,seed):
   top,q,s,dec=predict(model,A,C,th)
@@ -32,7 +32,7 @@ def run(random=False):
   r=evaluate('test',T,a,[r for r in rr if r['split']=='test'],head,C,th,seed)
   results.append(dict(seed=seed,accuracy=r['accuracy'],macro_f1=r['macro_f1'],correct=r['correct'],best=min(h,key=lambda a:a['val_loss'])['epoch']))
   if seed!=42 or random:continue
-  D=np.load(ROOT/'variants.npz')
+  D=np.load(ROOT/'models/variants.npz')
   for cond in ('dark','blur','rotate'):evaluate(cond,D[cond],a,[r for r in rr if r['split']=='test'],head,C,th,seed)
   for name in ('Test90','Test20'):
    F,b=groups(D['webcam'],web,name);evaluate(name,F,b,[r for r in web if r['split']==name],head,C,th,seed)
@@ -46,8 +46,8 @@ def run(random=False):
  dump(d/'seeds.csv',results);dump(d/'predictions.csv',predictions);write(d/'metrics.json',report)
 if __name__=='__main__':
  if '--rebuild' in sys.argv:
-  from features import features
-  for row in rows(ROOT/'manifest.csv'):
+  from ml.features import features
+  for row in rows(ROOT/'data/meta/manifest.csv'):
    if hashlib.sha256((ROOT/row['path']).read_bytes()).hexdigest()!=row['sha256']:raise ValueError(row['path'])
   features();features(True)
  run();run(True)

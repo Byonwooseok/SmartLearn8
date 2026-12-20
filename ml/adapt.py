@@ -1,11 +1,11 @@
-from engine import *
-from experiment import groups
+from ml.engine import *
+from ml.experiment import groups
 def load(d):
  import tensorflow as tf
  return (tf.keras.models.load_model(d/'dense.keras',compile=False),np.load(d/'centers.npy'),read(d/'done.json')['threshold'])
 def evaluate8(d,model):
- rr=rows(ROOT/'manifest.csv');Z=np.load(ROOT/'features.npy');D=np.load(ROOT/'variants.npz')
- web=rows(ROOT/'webcam.csv')
+ rr=rows(ROOT/'data/meta/manifest.csv');Z=np.load(ROOT/'models/features.npy');D=np.load(ROOT/'models/variants.npz')
+ web=rows(ROOT/'data/meta/webcam.csv')
  report={};details=[]
  for name in ['test','dark','blur','rotate','Test90','Test20','unknown_test']:
   split=name if name not in ('dark','blur','rotate') else 'test'
@@ -27,7 +27,7 @@ def evaluate8(d,model):
   print(d.name,name,r['correct'],r['rejected'],r['correct_accepted'],flush=True)
  write(d/'metrics.json',report);dump(d/'predictions.csv',details)
 def train8(extra,targets,d,ids,progress=None):
- rr=rows(ROOT/'manifest.csv');Z=np.load(ROOT/'features.npy')
+ rr=rows(ROOT/'data/meta/manifest.csv');Z=np.load(ROOT/'models/features.npy')
  X,y=groups(Z,rr,'train');V,t=groups(Z,rr,'val');U,_=groups(Z,rr,'unknown_cal')
  if len(extra):X=np.vstack([X,extra]);y=np.r_[y,np.asarray(targets,int)]
  h,hist=fit(X,y,V,t,progress=progress)
@@ -36,12 +36,12 @@ def train8(extra,targets,d,ids,progress=None):
  evaluate8(d,(h,C,th))
 if __name__=='__main__':
  import tensorflow as tf
- net=tf.keras.models.load_model(ROOT/'mobilenet.keras',compile=False)
- rr=rows(ROOT/'local.csv')
- F=extract(net,rr);np.save(ROOT/'local.npy',F)
+ net=tf.keras.models.load_model(ROOT/'models/mobilenet.keras',compile=False)
+ rr=rows(ROOT/'data/meta/local.csv')
+ F=extract(net,rr);np.save(ROOT/'models/local.npy',F)
  m=load(ROOT/'results/M8')
  p,q,s,g=predict(m[0],F,*m[1:]);t=np.array([LAB.index(r['label']) for r in rr])
- dump(ROOT/'review.csv',[dict(path=r['path'],truth=r['label'],top=LAB[i],decision=(LAB+['unknown'])[j],corrected=int(i!=k)) for r,i,j,k in zip(rr,p,g,t)])
+ dump(ROOT/'data/meta/review.csv',[dict(path=r['path'],truth=r['label'],top=LAB[i],decision=(LAB+['unknown'])[j],corrected=int(i!=k)) for r,i,j,k in zip(rr,p,g,t)])
  for name,mask in [('M8_fix',p!=t),('M8_cam',np.ones(len(p),bool))]:
   print('extra',name,mask.sum(),flush=True)
   train8(F[mask],t[mask],ROOT/'results'/name,[r['path'] for i,r in enumerate(rr) if mask[i]])

@@ -1,9 +1,9 @@
-from experiment import *
+from ml.experiment import *
 def study():
- rr=rows(ROOT/'manifest.csv');Z=np.load(ROOT/'features.npy')
+ rr=rows(ROOT/'data/meta/manifest.csv');Z=np.load(ROOT/'models/features.npy')
  X,y=groups(Z,rr,'train');V,t=groups(Z,rr,'val');T,a=groups(Z,rr,'test')
- web=rows(ROOT/'webcam.csv')
- A,b=groups(np.load(ROOT/'variants.npz')['webcam'],web,'Test90')
+ web=rows(ROOT/'data/meta/webcam.csv')
+ A,b=groups(np.load(ROOT/'models/variants.npz')['webcam'],web,'Test90')
  summary=[]
  for n in [50,100,200]:
   ix=np.concatenate([np.flatnonzero(y==k)[:n] for k in range(8)])
